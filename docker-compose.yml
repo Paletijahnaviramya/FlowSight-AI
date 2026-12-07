@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    container_name: flowsight-db
+    environment:
+      POSTGRES_DB: flowsight
+      POSTGRES_USER: flowsight
+      POSTGRES_PASSWORD: flowsight_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - flowsight_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flowsight -d flowsight"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  flowsight_data:
